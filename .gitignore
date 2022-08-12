@@ -1,0 +1,10 @@
+bar_cut_img_dir/
+bar_cut_img_dir_batch2/
+staff_element_seg_weight/
+staff_whole_seg_weight/
+latex_weight/
+试验区/
+.idea
+*.jpg
+*.png
+*.pyc
