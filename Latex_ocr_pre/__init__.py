@@ -4,6 +4,7 @@ import logging
 import numpy as np
 from PIL import Image
 import PIL.Image as PILImage
+import tensorflow.compat.v1 as tf
 
 from Latex_ocr_pre.model.img2seq import Img2SeqModel
 from Latex_ocr_pre.model.utils.general import Config
@@ -134,22 +135,23 @@ class ImageTools:
 
 tool = ImageTools()
 
-def Model_init(conf_path=None):
+def Model_init(model_device,conf_path=None):
 
+    with tf.device('/%s'%model_device):
+        logging.info('conf_path: %s',conf_path)
+        logging.info('model_device: %s', model_device)
 
-    logging.info('conf_path: %s',conf_path)
+        config_vocab = Config(os.path.join(conf_path , "vocab.json") )
+        config_model = Config(os.path.join(conf_path , "model.json") )
 
-    config_vocab = Config(os.path.join(conf_path , "vocab.json") )
-    config_model = Config(os.path.join(conf_path , "model.json") )
+        vocab_set_path = os.path.join(conf_path, 'vocab.txt')
 
-    vocab_set_path = os.path.join(conf_path, 'vocab.txt')
+        vocab = Vocab(config_vocab,vocab_set_path)
 
-    vocab = Vocab(config_vocab,vocab_set_path)
+        model = Img2SeqModel(config_model, conf_path, vocab)
+        model.build_pred()
 
-    model = Img2SeqModel(config_model, conf_path, vocab)
-    model.build_pred()  
-
-    return model
+        return model
 
 def predict(model, img):
     if False:

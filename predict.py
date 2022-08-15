@@ -38,11 +38,11 @@ class MusicalNoteRec(StreamPredictor):
         # staff 定位模型
         logging.info('config:%s',config)
         self.staff_locer = GetStaffZone_Loc(
-            Model=Unet(model_path=config['staff_loc_weight'], num_classes=config['seg_class_num1'], input_shape=[512, 512]))
+            Model=Unet(model_device=config['device1'], model_path=config['staff_loc_weight'], num_classes=config['seg_class_num1'], input_shape=[512, 512]))
         # staff 各个元素分割模型（现在用到其小节线位置的确定）
-        self.locor = Prestaff(Model=Unet(model_path=config['staff_element_loc_weight'], num_classes=config['seg_class_num2']))
+        self.locor = Prestaff(Model=Unet(model_device=config['device1'], model_path=config['staff_element_loc_weight'], num_classes=config['seg_class_num2']))
         # 对每一小节识别模型
-        self.latex_model = LatexOmrModel.Model_init(conf_path=config['omr'])
+        self.latex_model = LatexOmrModel.Model_init(model_device=config['device1'],conf_path=config['omr'])
         self.label2ly = Label_restore()
         self.count = 0
 
@@ -174,6 +174,16 @@ def main():
 
     parser.add_argument('-m3', '--omr', type=str, default='./latex_weight',
                         help="a bar cut img recong model's weights")
+
+    ############ 新增 选择 模型 运行的环境，在哪个 GPU （或仅仅在cpu） 上运行
+    """  
+    pytorch :   torch.device(‘cuda:0‘) 
+    tensorflow: tf.device('/gpu:0')
+    """
+    parser.add_argument('-device1',  type=str, default='cpu',help="staff zone loc model's run device....")
+    parser.add_argument('-device2', type=str, default='cpu', help="staff detail elements loc model's run device....")
+    parser.add_argument('-device3', type=str, default='cpu', help="omr model's run device....")
+    ######################################################################
 
     parser.add_argument('-p', '--port', type=int, help='zmq server port')
 
