@@ -1,0 +1,124 @@
+{
+	"Pages" : [
+
+	    { # Page1
+
+		   "Layout": [   # staff 定位区域， 一般(正常的歌曲)有多个 system
+
+						[  # layout1 这里假设 含有多声部的情况
+
+								# 一个 layout中一般（没有多声部）仅仅包含一个 system
+								{
+									headMeasureIndex: 0,
+									"measures": [  # system1 ------> 声部1
+
+													{  #小节信息1
+													   "Measure": {
+														# 记录小节的信息
+														"Bar_left_x": "该小节区域的左上角x坐标",
+														"Bar_left_y": "该小节区域的左上角y坐标",
+														"Bar_width": "该小节区域的宽
+														# "Include_Event_ID" : [id0,id1,id2]
+													   },
+													   "Y_coord": "system的y坐标的值-最好贴近 音符下边缘的位置"  # 这是 提出来的 公有项
+													},
+													{   #小节信息2
+
+
+													}
+										...
+									],
+								},
+								[  # system2  ------> 声部2
+
+									{  #小节信息1
+
+									},
+									{  #小节信息2
+
+									}
+								    ...
+								]
+
+						],
+						[  # layout2  这里假设 不含有多声部的情况
+
+								{  #小节信息1
+								   "Measure": {
+									# 记录小节的信息
+									"Bar_left_x": "该小节区域的左上角x坐标",
+									"Bar_left_y": "该小节区域的左上角y坐标",
+									"Bar_width": "该小节区域的宽
+							
+								   },
+								   "Y_coord": "system的y坐标的值-最好贴近 音符下边缘的位置"  # 这是 提出来的 公有项
+								},
+								{  #小节信息2
+
+
+								},
+								...
+
+
+						]
+						...
+
+		    ]
+		},
+		{  # Page2
+
+
+		}
+
+	]
+
+	"Spartito":{
+
+		"measures": [
+					   {  # 小节1 信息   
+							"index": 0,
+							"Timesignate": "3/4",
+							"Keysignature": "1=G",
+							"Events":[
+								{
+									"Id": "唯一编号",
+									"Division":"几分音符",
+									"Dots": "是否有附点",
+									"X_corrd": "对应的x轴坐标",
+									"pitch": {
+										"Note": "根据公式得到数字值",
+										"Alter": "升降号"
+									}
+
+								}
+
+
+							]
+
+					   },
+					   {   # 小节2 信息
+							"index": 1,
+					   },
+
+		]
+
+
+
+	}
+
+}
+
+# ------------------------------------------
+
+    def bar_info_structing(bar_zone_loc, rec_str, bbox, index, timesignate, keysignature):
+        """
+        函数功能：
+                1. 对一个小节的 layout 内容的结构化
+                2. 对一个小节的 Spartito 的 measures 内容的结构化
+        参数解释：
+                bar_zone_loc： [左上角x, 左上角y, 右下角x, 右下角y]  小节图像块 的区域 信息   =====> 主要用于 功能 1
+
+                rec_str:   eg: < 2 _ { . . } > 5 .              模型识别的 序列结果      =====> 主要用于 功能 2
+                bbox:      eg: [[x0,y0,x1,y1],[x0,y0,x1,y1]]    模型识别的 序列结果中 的数字的 boundingbox 坐标 =====> 主要用于 功能 2
+                index:     0,1,2,3,4                            小节序号
+        返回格式：字典1,字典2

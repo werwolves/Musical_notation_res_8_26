@@ -1,8 +1,15 @@
+"""
+Time:   2022-08-16
+author: alex
+version: 0.1
+description: 该版本(0.1)暂时不考虑多声部的情况。。。
+"""
 import sys
 import logging
 import argparse
 
 import cv2
+import json
 from unet.unet import Unet
 import Latex_ocr_pre as LatexOmrModel
 
@@ -25,9 +32,6 @@ SHOW_DETAIL_STAFF_FLAG = False
 SHOW_BAR_REC_FLAG = False
 
 
-
-
-
 class MusicalNoteRec(StreamPredictor):
     """
      音乐简谱的识别
@@ -36,17 +40,30 @@ class MusicalNoteRec(StreamPredictor):
     def __init__(self, **config):
 
         # staff 定位模型
-        logging.info('config:%s',config)
+        logging.info('config:%s', config)
         self.staff_locer = GetStaffZone_Loc(
-            Model=Unet(model_device=config['device1'], model_path=config['staff_loc_weight'], num_classes=config['seg_class_num1'], input_shape=[512, 512]))
+            Model=Unet(model_device=config['device1'], model_path=config['staff_loc_weight'],
+                       num_classes=config['seg_class_num1'], input_shape=[512, 512]))
         # staff 各个元素分割模型（现在用到其小节线位置的确定）
-        self.locor = Prestaff(Model=Unet(model_device=config['device1'], model_path=config['staff_element_loc_weight'], num_classes=config['seg_class_num2']))
+        self.locor = Prestaff(Model=Unet(model_device=config['device1'], model_path=config['staff_element_loc_weight'],
+                                         num_classes=config['seg_class_num2']))
         # 对每一小节识别模型
-        self.latex_model = LatexOmrModel.Model_init(model_device=config['device1'],conf_path=config['omr'])
+        self.latex_model = LatexOmrModel.Model_init(model_device=config['device1'], conf_path=config['omr'])
         self.label2ly = Label_restore()
         self.count = 0
 
     def predict(self, buffers):
+
+        # 返回，新的数据结构
+        res_dict = {}
+
+        res_dict["pages"] = []
+        res_dict["pages"].append({"layout":[]})
+        # -------------------------
+        res_dict["Spartito"] = {}
+
+        timesignate, keysignature = "3/4", "1=G"
+
 
         res_list = []
 
@@ -57,10 +74,8 @@ class MusicalNoteRec(StreamPredictor):
         # image # Image.open(img_path)
         # TODO: image 的格式选哟进一步确认
 
-
-        cv_img = image #Pil2Cv2(pil_img)
+        cv_img = image  # Pil2Cv2(pil_img)
         pil_img = Cv2Pil(cv_img)
-
 
         staff_zones_l, seg_img = self.staff_locer.pre(pil_img=pil_img)
 
@@ -76,8 +91,13 @@ class MusicalNoteRec(StreamPredictor):
             pil_seg_img.show()
 
         # --------------- 为了确定音乐演奏的先后循序，所以分割staff的前后循序是重要的  ---------------------
-
+        all_system_loc = [] # 包含多个 system  该版本 忽略 多声部的概念
+        all_system_con = []
+        bar_id = 0
         for index, staff_zone in enumerate(staff_zones_l):
+            this_system_loc_info = []       # 收集 该 system 下 各个小节 的定位信息
+            this_system_content_info = []   # 收集 该 system 下 各个小节 的内容信息
+
             x0, y0, x1, y1 = staff_zone
             cv_staff_zone_cut = cv_img[y0:y1, x0:x1, :]
             cv2.rectangle(cv_seg_img, (x0, y0), (x1, y1), (0, 0, 255), 2)
@@ -95,6 +115,7 @@ class MusicalNoteRec(StreamPredictor):
             ###########################
             bar_lines_corrd_x_l.insert(0, 0)
             bar_lines_corrd_x_l.append(staff_w)
+
             for bar_index, lr_range in enumerate(zip(bar_lines_corrd_x_l[:-1], bar_lines_corrd_x_l[1:])):
                 begin, end = lr_range
                 # print(f'bar-img-len:{end - begin}')
@@ -123,15 +144,18 @@ class MusicalNoteRec(StreamPredictor):
                 if len(self.label2ly.find_num_index(text)) == 0:
                     continue
 
-                # print(f'text:{text}')
-                # print(f'note_bbox:{note_bbox}')
+                bar_zone_loc = [begin, h_limt[0], end, h_limt[1]]
+                bar_loc_info_dict, bar_content_info_dict = ResStructure.bar_info_structing(bar_zone_loc, text, note_bbox, bar_id,timesignate,keysignature)
 
-                findal_res = ResStructure.structing(text, note_bbox)
-                res_list.append(findal_res)
-                # print(f'findal_res:{findal_res}')
-                # TODO: 处理
-                # detail_bar_img_cut_path = os.path.join(collect_bar_img_dir,"%s_%s%s"%(img_name,bar_index,img_format))
-                # pil_bar_img.save(detail_bar_img_cut_path)
+                # ------------在这里面完善 返回的结构化信息--------------------##
+                this_system_loc_info.append(bar_loc_info_dict)
+                this_system_content_info.append(bar_content_info_dict)
+
+                bar_id += 1
+                # --------------------------------------------------------##
+
+
+
                 if SHOW_BAR_REC_FLAG:
                     bar_img_h, bar_img_w = bar_img.shape[:2]
                     bj_img = ImageTool.gen_img(bar_img_h * 2, bar_img_w * 5)
@@ -145,15 +169,27 @@ class MusicalNoteRec(StreamPredictor):
                 self.count += 1
                 # print(f'self.count:{self.count}')
 
+            all_system_loc.append(this_system_loc_info)
+            all_system_con.append(this_system_content_info)
+
+
             # print(f'zone_txt:{zone_txt}')
             if SHOW_DETAIL_STAFF_FLAG:
                 cv2.imshow(f'detail_staff_seg_{index}', cv_detail_staff_seg_img)
 
-
-
         if SHOW_DETAIL_STAFF_FLAG or SHOW_STAFF_LOC_EFFECT_FLAG:
             cv2.waitKey()
-        return res_list
+        res_dict["pages"][0]["layout"] = all_system_loc
+        res_dict["Spartito"]["measures"] = all_system_con
+
+        ######################
+        with open('test.json', 'w', encoding='utf-8') as f:
+
+            json.dump(res_dict, f, ensure_ascii=False, indent=4)
+        ######################
+
+        return res_dict
+
 
 # def test(**kwargs):
 #     print(kwargs)
@@ -180,7 +216,7 @@ def main():
     pytorch :   torch.device(‘cuda:0‘) 
     tensorflow: tf.device('/gpu:0')
     """
-    parser.add_argument('-device1',  type=str, default='cpu',help="staff zone loc model's run device....")
+    parser.add_argument('-device1', type=str, default='cpu', help="staff zone loc model's run device....")
     parser.add_argument('-device2', type=str, default='cpu', help="staff detail elements loc model's run device....")
     parser.add_argument('-device3', type=str, default='cpu', help="omr model's run device....")
     ######################################################################
@@ -198,7 +234,6 @@ def main():
     else:
         while predictor.session():
             pass
-
 
 
 if __name__ == '__main__':
