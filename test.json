@@ -1,139 +1,105 @@
 {
     "pages": [
         {
-            "layout": [
-                [
-                    {
-                        "measure": {
-                            "Bar_left_x": 0,
-                            "Bar_left_y": 24,
-                            "Bar_width": 98
-                        },
-                        "y_coord": 24
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 98,
-                            "Bar_left_y": 24,
-                            "Bar_width": 96
-                        },
-                        "y_coord": 24
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 194,
-                            "Bar_left_y": 24,
-                            "Bar_width": 81
-                        },
-                        "y_coord": 24
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 275,
-                            "Bar_left_y": 24,
-                            "Bar_width": 76
-                        },
-                        "y_coord": 24
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 351,
-                            "Bar_left_y": 24,
-                            "Bar_width": 80
-                        },
-                        "y_coord": 24
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 431,
-                            "Bar_left_y": 24,
-                            "Bar_width": 75
-                        },
-                        "y_coord": 24
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 506,
-                            "Bar_left_y": 24,
-                            "Bar_width": 81
-                        },
-                        "y_coord": 24
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 587,
-                            "Bar_left_y": 24,
-                            "Bar_width": 75
-                        },
-                        "y_coord": 24
-                    }
-                ],
-                [
-                    {
-                        "measure": {
-                            "Bar_left_x": 0,
-                            "Bar_left_y": 17,
-                            "Bar_width": 88
-                        },
-                        "y_coord": 17
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 88,
-                            "Bar_left_y": 17,
-                            "Bar_width": 86
-                        },
-                        "y_coord": 17
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 174,
-                            "Bar_left_y": 17,
-                            "Bar_width": 83
-                        },
-                        "y_coord": 17
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 257,
-                            "Bar_left_y": 17,
-                            "Bar_width": 83
-                        },
-                        "y_coord": 17
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 340,
-                            "Bar_left_y": 17,
-                            "Bar_width": 113
-                        },
-                        "y_coord": 17
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 453,
-                            "Bar_left_y": 17,
-                            "Bar_width": 90
-                        },
-                        "y_coord": 17
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 543,
-                            "Bar_left_y": 17,
-                            "Bar_width": 87
-                        },
-                        "y_coord": 17
-                    },
-                    {
-                        "measure": {
-                            "Bar_left_x": 630,
-                            "Bar_left_y": 17,
-                            "Bar_width": 86
-                        },
-                        "y_coord": 17
-                    }
-                ]
+            "systems": [
+                {
+                    "staves": [
+                        {
+                            "y_corrd": "要提到外面去",
+                            "measure": [
+                                {
+                                    "Bar_left_x": 0,
+                                    "Bar_left_y": 24,
+                                    "Bar_width": 98
+                                },
+                                {
+                                    "Bar_left_x": 98,
+                                    "Bar_left_y": 24,
+                                    "Bar_width": 96
+                                },
+                                {
+                                    "Bar_left_x": 194,
+                                    "Bar_left_y": 24,
+                                    "Bar_width": 81
+                                },
+                                {
+                                    "Bar_left_x": 275,
+                                    "Bar_left_y": 24,
+                                    "Bar_width": 76
+                                },
+                                {
+                                    "Bar_left_x": 351,
+                                    "Bar_left_y": 24,
+                                    "Bar_width": 80
+                                },
+                                {
+                                    "Bar_left_x": 431,
+                                    "Bar_left_y": 24,
+                                    "Bar_width": 75
+                                },
+                                {
+                                    "Bar_left_x": 506,
+                                    "Bar_left_y": 24,
+                                    "Bar_width": 81
+                                },
+                                {
+                                    "Bar_left_x": 587,
+                                    "Bar_left_y": 24,
+                                    "Bar_width": 75
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "staves": [
+                        {
+                            "y_corrd": "要提到外面去",
+                            "measure": [
+                                {
+                                    "Bar_left_x": 0,
+                                    "Bar_left_y": 17,
+                                    "Bar_width": 88
+                                },
+                                {
+                                    "Bar_left_x": 88,
+                                    "Bar_left_y": 17,
+                                    "Bar_width": 86
+                                },
+                                {
+                                    "Bar_left_x": 174,
+                                    "Bar_left_y": 17,
+                                    "Bar_width": 83
+                                },
+                                {
+                                    "Bar_left_x": 257,
+                                    "Bar_left_y": 17,
+                                    "Bar_width": 83
+                                },
+                                {
+                                    "Bar_left_x": 340,
+                                    "Bar_left_y": 17,
+                                    "Bar_width": 113
+                                },
+                                {
+                                    "Bar_left_x": 453,
+                                    "Bar_left_y": 17,
+                                    "Bar_width": 90
+                                },
+                                {
+                                    "Bar_left_x": 543,
+                                    "Bar_left_y": 17,
+                                    "Bar_width": 87
+                                },
+                                {
+                                    "Bar_left_x": 630,
+                                    "Bar_left_y": 17,
+                                    "Bar_width": 86
+                                }
+                            ]
+                        }
+                    ]
+                }
             ]
         }
     ],
@@ -144,7 +110,7 @@
                     "index": 0,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707714.3145287,
+                    "id": 1660732641.2075882,
                     "division": "6",
                     "dot": false,
                     "x_corrd": 22,
@@ -157,7 +123,7 @@
                     "index": 1,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707714.4506588,
+                    "id": 1660732641.297348,
                     "division": "7",
                     "dot": false,
                     "x_corrd": 22,
@@ -170,7 +136,7 @@
                     "index": 2,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707714.5095026,
+                    "id": 1660732641.5077865,
                     "division": "7",
                     "dot": false,
                     "x_corrd": 32,
@@ -183,7 +149,7 @@
                     "index": 3,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707714.5962734,
+                    "id": 1660732641.5835829,
                     "division": "7",
                     "dot": true,
                     "x_corrd": 32,
@@ -196,7 +162,7 @@
                     "index": 4,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707714.6630917,
+                    "id": 1660732641.6636817,
                     "division": "7",
                     "dot": true,
                     "x_corrd": 41,
@@ -209,7 +175,7 @@
                     "index": 5,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707714.7807796,
+                    "id": 1660732641.8491838,
                     "division": "6",
                     "dot": false,
                     "x_corrd": 32,
@@ -222,7 +188,7 @@
                     "index": 6,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707714.8246589,
+                    "id": 1660732641.9180002,
                     "division": "7",
                     "dot": false,
                     "x_corrd": 32,
@@ -235,7 +201,7 @@
                     "index": 7,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707714.8854966,
+                    "id": 1660732641.9798343,
                     "division": "7",
                     "dot": true,
                     "x_corrd": 32,
@@ -250,7 +216,7 @@
                     "index": 8,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707715.5808437,
+                    "id": 1660732642.7786968,
                     "division": "7",
                     "dot": true,
                     "x_corrd": 32,
@@ -263,7 +229,7 @@
                     "index": 9,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707715.6257238,
+                    "id": 1660732642.8255713,
                     "division": "6",
                     "dot": false,
                     "x_corrd": 32,
@@ -276,7 +242,7 @@
                     "index": 10,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707715.659633,
+                    "id": 1660732642.8634708,
                     "division": "6",
                     "dot": false,
                     "x_corrd": 32,
@@ -289,7 +255,7 @@
                     "index": 11,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707715.7354302,
+                    "id": 1660732642.9023666,
                     "division": "6",
                     "dot": false,
                     "x_corrd": 32,
@@ -302,7 +268,7 @@
                     "index": 12,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707715.8391533,
+                    "id": 1660732643.0450704,
                     "division": "5",
                     "dot": false,
                     "x_corrd": 13,
@@ -315,7 +281,7 @@
                     "index": 13,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707715.8900175,
+                    "id": 1660732643.097929,
                     "division": "7",
                     "dot": false,
                     "x_corrd": 32,
@@ -328,7 +294,7 @@
                     "index": 14,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707715.9319055,
+                    "id": 1660732643.1461499,
                     "division": "7",
                     "dot": true,
                     "x_corrd": 41,
@@ -341,7 +307,7 @@
                     "index": 15,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660707716.0067065,
+                    "id": 1660732643.27779,
                     "division": "7",
                     "dot": true,
                     "x_corrd": 22,

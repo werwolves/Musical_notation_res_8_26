@@ -116,11 +116,11 @@ class ResStructure:
         返回格式：字典1,字典2
         """
         bar_layout_dict = {}
-        bar_layout_dict["measure"] = {}
-        bar_layout_dict["y_coord"] = bar_zone_loc[1] #
-        bar_layout_dict["measure"]["Bar_left_x"] = bar_zone_loc[0]
-        bar_layout_dict["measure"]["Bar_left_y"] = bar_zone_loc[1]
-        bar_layout_dict["measure"]["Bar_width"] = bar_zone_loc[2] - bar_zone_loc[0]
+
+        bar_layout_dict["y_coord"] = "要提到外面去" #bar_zone_loc[1] #
+        bar_layout_dict["Bar_left_x"] = bar_zone_loc[0]
+        bar_layout_dict["Bar_left_y"] = bar_zone_loc[1]
+        bar_layout_dict["Bar_width"] = bar_zone_loc[2] - bar_zone_loc[0]
 
         bar_content_info = ResStructure.structing(rec_str, bbox)
         logging.info("="*10)

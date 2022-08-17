@@ -58,14 +58,14 @@ class MusicalNoteRec(StreamPredictor):
         res_dict = {}
 
         res_dict["pages"] = []
-        res_dict["pages"].append({"layout":[]})
+        res_dict["pages"].append({"systems":[]})
+
+
         # -------------------------
         res_dict["Spartito"] = {}
 
         timesignate, keysignature = "3/4", "1=G"
 
-
-        res_list = []
 
         image = arrayFromImageBuffer(buffers[0])
 
@@ -91,12 +91,14 @@ class MusicalNoteRec(StreamPredictor):
             pil_seg_img.show()
 
         # --------------- 为了确定音乐演奏的先后循序，所以分割staff的前后循序是重要的  ---------------------
-        all_system_loc = [] # 包含多个 system  该版本 忽略 多声部的概念
-        all_system_con = []
+        all_stave_loc = [] # 包含多个 system  该版本 忽略 多声部的概念
+        all_stave_con = []
         bar_id = 0
+        # 遍历 所有的 staff
         for index, staff_zone in enumerate(staff_zones_l):
-            this_system_loc_info = []       # 收集 该 system 下 各个小节 的定位信息
-            this_system_content_info = []   # 收集 该 system 下 各个小节 的内容信息
+            this_stave_loc_info = []       # 收集 该 stave 下 各个小节 的定位信息
+            this_stave_content_info = []  # 收集 该 stave 下 各个小节 的内容信息
+            # this_stave_content_info["staves"] = []
 
             x0, y0, x1, y1 = staff_zone
             cv_staff_zone_cut = cv_img[y0:y1, x0:x1, :]
@@ -116,6 +118,8 @@ class MusicalNoteRec(StreamPredictor):
             bar_lines_corrd_x_l.insert(0, 0)
             bar_lines_corrd_x_l.append(staff_w)
 
+            # 遍历该 staff 的所有小节
+            staff_tmp_l = []
             for bar_index, lr_range in enumerate(zip(bar_lines_corrd_x_l[:-1], bar_lines_corrd_x_l[1:])):
                 begin, end = lr_range
                 # print(f'bar-img-len:{end - begin}')
@@ -148,8 +152,16 @@ class MusicalNoteRec(StreamPredictor):
                 bar_loc_info_dict, bar_content_info_dict = ResStructure.bar_info_structing(bar_zone_loc, text, note_bbox, bar_id,timesignate,keysignature)
 
                 # ------------在这里面完善 返回的结构化信息--------------------##
-                this_system_loc_info.append(bar_loc_info_dict)
-                this_system_content_info.append(bar_content_info_dict)
+                # this_stave_loc_info.append(bar_loc_info_dict)
+                this_stave_content_info.append(bar_content_info_dict)
+
+
+                staff_tmp_l.append({
+                    # "y_corrd1":bar_loc_info_dict["y_coord"],
+                    "Bar_left_x": bar_loc_info_dict["Bar_left_x"] ,
+                    "Bar_left_y": bar_loc_info_dict["Bar_left_y"] ,
+                    "Bar_width": bar_loc_info_dict["Bar_width"]
+                })
 
                 bar_id += 1
                 # --------------------------------------------------------##
@@ -167,10 +179,29 @@ class MusicalNoteRec(StreamPredictor):
                     cv2.waitKey()
 
                 self.count += 1
-                # print(f'self.count:{self.count}')
 
-            all_system_loc.append(this_system_loc_info)
-            all_system_con.append(this_system_content_info)
+
+            tmp_dict = {
+                    "y_corrd": bar_loc_info_dict["y_coord"],
+                    "measure": staff_tmp_l
+            }
+
+
+
+
+
+
+            res_dict["pages"][0]["systems"].append({"staves":[tmp_dict]})
+            # res_dict["pages"][0]["systems"] = []
+
+
+
+
+
+
+
+
+            all_stave_con.append(this_stave_content_info)
 
 
             # print(f'zone_txt:{zone_txt}')
@@ -179,8 +210,8 @@ class MusicalNoteRec(StreamPredictor):
 
         if SHOW_DETAIL_STAFF_FLAG or SHOW_STAFF_LOC_EFFECT_FLAG:
             cv2.waitKey()
-        res_dict["pages"][0]["layout"] = all_system_loc
-        res_dict["Spartito"]["measures"] = all_system_con
+
+        res_dict["Spartito"]["measures"] = all_stave_con
 
         ######################
         with open('test.json', 'w', encoding='utf-8') as f:
