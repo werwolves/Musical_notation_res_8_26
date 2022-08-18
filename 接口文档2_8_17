@@ -1,0 +1,113 @@
+{
+    "pages": [
+                {[0
+                    "systems": [
+                                    { // system1
+                                        "staves": [
+                                                        {
+                                                            "y_coord": 24,
+                                                            "measure": [
+                                                                {
+                                                                    "Bar_left_x": 0,
+                                                                    "Bar_left_y": 24,
+                                                                    "Bar_width": 98
+                                                                },
+                                                                {
+                                                                    "Bar_left_x": 98,
+                                                                    "Bar_left_y": 24,
+                                                                    "Bar_width": 96
+                                                                }
+                                                            ]
+                                                        }
+                                                 ]
+                                    },
+                                    {  // system2
+                                            "staves": [
+                                                            {
+                                                                "y_coord": 24,
+                                                                "measure": [
+                                                                    {
+                                                                        "Bar_left_x": 0,
+                                                                        "Bar_left_y": 24,
+                                                                        "Bar_width": 98
+                                                                    },
+                                                                    {
+                                                                        "Bar_left_x": 98,
+                                                                        "Bar_left_y": 24,
+                                                                        "Bar_width": 96
+                                                                    }
+                                                                ]
+                                                            },
+                                            ]
+                                    }
+
+
+
+
+
+
+                    ]
+                }
+
+    ],
+    "Spartito": {
+        "measures": [
+            [ //system1
+                {
+                    "index": 0,
+                    "timesignate": "3/4",
+                    "keysignature": "1=G",
+                    "id": 1660707714.3145287,
+                    "division": "6",
+                    "dot": false,
+                    "x_corrd": 22,
+                    "pitch": {
+                        "note": 0,
+                        "alter": 0
+                    }
+                },
+				{
+                    "index": 0,
+                    "timesignate": "3/4",
+                    "keysignature": "1=G",
+                    "id": 1660707714.3145287,
+                    "division": "6",
+                    "dot": false,
+                    "x_corrd": 22,
+                    "pitch": {
+                        "note": 0,
+                        "alter": 0
+                    }
+                }
+			]
+			[ //system2
+				{
+                    "index": 0,
+                    "timesignate": "3/4",
+                    "keysignature": "1=G",
+                    "id": 1660707714.3145287,
+                    "division": "6",
+                    "dot": false,
+                    "x_corrd": 22,
+                    "pitch": {
+                        "note": 0,
+                        "alter": 0
+                    }
+                },
+                {
+                    "index": 15,
+                    "timesignate": "3/4",
+                    "keysignature": "1=G",
+                    "id": 1660707716.0067065,
+                    "division": "7",
+                    "dot": true,
+                    "x_corrd": 22,
+                    "pitch": {
+                        "note": 6,
+                        "alter": 0
+                    }
+                }
+            ]
+        ]
+    }
+}
