@@ -173,10 +173,10 @@ class Prestaff:
         bar_line_y_down = sorted(bar_line_y_down, key=lambda y: y)
         try:
             if bar_line_y_up[1:-1][0] > 5:
-                y_up = bar_line_y_up[1:-1][0] - 5
+                y_up = bar_line_y_up[1:-1][0] - 5 # 5
             else:
                 y_up = bar_line_y_up[1:-1][0]
-            y_down = bar_line_y_down[1:-1][-1] + 5
+            y_down = bar_line_y_down[1:-1][-1] + 5 # 5
         except:
             return None, None, None, None, None
         return cv_r_image, raw_img, re_zone_cls, bar_line_x, (y_up,y_down), beat_zone

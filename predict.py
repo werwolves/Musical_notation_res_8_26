@@ -28,7 +28,7 @@ logging.basicConfig(stream=sys.stderr, level=logging.INFO)
 # ------------是否展示 staff 定位 效果图---------------
 SHOW_STAFF_LOC_EFFECT_FLAG = True
 # ------------是否展示 staff 内部各个部件 分割效果图-----
-SHOW_DETAIL_STAFF_FLAG = False
+SHOW_DETAIL_STAFF_FLAG = True
 # ------------是否展示 staff 中每一小节的 识别结果 ------
 SHOW_BAR_REC_FLAG = True
 
@@ -125,6 +125,13 @@ class MusicalNoteRec(StreamPredictor):
             ########### 临时补丁 #############
             if cv_detail_staff_seg_img is None:
                 continue
+            if SHOW_DETAIL_STAFF_FLAG:
+                logging.info("show a bar detail seg img....")
+                pil_detail_staff_seg_img = Cv2Pil(cv_detail_staff_seg_img)
+                pil_detail_staff_seg_img.show(f'detail_staff_seg_{index}')
+            # cv2.imshow(f'detail_staff_seg_{index}', cv_detail_staff_seg_img)
+
+
 
             ###########################
             bar_lines_corrd_x_l.insert(0, 0)
@@ -210,6 +217,9 @@ class MusicalNoteRec(StreamPredictor):
                     bar_img_h, bar_img_w = bar_img.shape[:2]
                     bj_img = ImageTool.gen_img(bar_img_h * 2, bar_img_w * 8)
                     bj_img[0:bar_img_h, 0:bar_img_w, :] = bar_img
+                    for box in boxes:
+                        note_x0,note_y0,note_x1,note_y1 = int(box[0]), int(box[1]), int(box[2]), int(box[3])
+                        cv2.rectangle(bj_img,(note_x0,note_y0),(note_x1,note_y1),(0,0,255),1)
                     # print(f'text:{text}')
                     cv2.putText(bj_img, text.replace(' ',''), (bar_img_w, bar_img_h + 2), cv2.FONT_HERSHEY_SIMPLEX, 0.4,
                                 color=(0, 0, 255))
@@ -243,8 +253,11 @@ class MusicalNoteRec(StreamPredictor):
 
 
             # print(f'zone_txt:{zone_txt}')
-            if SHOW_DETAIL_STAFF_FLAG:
-                cv2.imshow(f'detail_staff_seg_{index}', cv_detail_staff_seg_img)
+            # if SHOW_DETAIL_STAFF_FLAG:
+            #     logging.info("show a bar detail seg img....")
+            #     pil_detail_staff_seg_img = Cv2Pil(cv_detail_staff_seg_img)
+            #     pil_detail_staff_seg_img.show(f'detail_staff_seg_{index}')
+            #     # cv2.imshow(f'detail_staff_seg_{index}', cv_detail_staff_seg_img)
 
         if SHOW_DETAIL_STAFF_FLAG or SHOW_STAFF_LOC_EFFECT_FLAG:
             cv2.waitKey()

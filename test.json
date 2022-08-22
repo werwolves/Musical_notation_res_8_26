@@ -5,62 +5,67 @@
                 {
                     "staves": [
                         {
-                            "y_corrd": 107,
+                            "y_corrd": 103,
                             "measure": [
                                 {
-                                    "Bar_left_x": 91,
-                                    "Bar_left_y": 107,
-                                    "Bar_width": 738
+                                    "Bar_left_x": 90,
+                                    "Bar_left_y": 103,
+                                    "Bar_width": 777
                                 },
                                 {
-                                    "Bar_left_x": 174,
-                                    "Bar_left_y": 107,
-                                    "Bar_width": 709
-                                },
-                                {
-                                    "Bar_left_x": 228,
-                                    "Bar_left_y": 107,
-                                    "Bar_width": 706
-                                },
-                                {
-                                    "Bar_left_x": 279,
-                                    "Bar_left_y": 107,
-                                    "Bar_width": 708
-                                },
-                                {
-                                    "Bar_left_x": 332,
-                                    "Bar_left_y": 107,
-                                    "Bar_width": 709
-                                },
-                                {
-                                    "Bar_left_x": 386,
-                                    "Bar_left_y": 107,
+                                    "Bar_left_x": 189,
+                                    "Bar_left_y": 103,
                                     "Bar_width": 723
                                 },
                                 {
-                                    "Bar_left_x": 454,
-                                    "Bar_left_y": 107,
-                                    "Bar_width": 706
-                                },
-                                {
-                                    "Bar_left_x": 505,
-                                    "Bar_left_y": 107,
+                                    "Bar_left_x": 234,
+                                    "Bar_left_y": 103,
                                     "Bar_width": 722
                                 },
                                 {
-                                    "Bar_left_x": 572,
-                                    "Bar_left_y": 107,
-                                    "Bar_width": 706
+                                    "Bar_left_x": 278,
+                                    "Bar_left_y": 103,
+                                    "Bar_width": 727
                                 },
                                 {
-                                    "Bar_left_x": 623,
-                                    "Bar_left_y": 107,
-                                    "Bar_width": 705
+                                    "Bar_left_x": 327,
+                                    "Bar_left_y": 103,
+                                    "Bar_width": 723
                                 },
                                 {
-                                    "Bar_left_x": 673,
-                                    "Bar_left_y": 107,
-                                    "Bar_width": 712
+                                    "Bar_left_x": 372,
+                                    "Bar_left_y": 103,
+                                    "Bar_width": 757
+                                },
+                                {
+                                    "Bar_left_x": 451,
+                                    "Bar_left_y": 103,
+                                    "Bar_width": 725
+                                },
+                                {
+                                    "Bar_left_x": 498,
+                                    "Bar_left_y": 103,
+                                    "Bar_width": 725
+                                },
+                                {
+                                    "Bar_left_x": 545,
+                                    "Bar_left_y": 103,
+                                    "Bar_width": 722
+                                },
+                                {
+                                    "Bar_left_x": 589,
+                                    "Bar_left_y": 103,
+                                    "Bar_width": 722
+                                },
+                                {
+                                    "Bar_left_x": 633,
+                                    "Bar_left_y": 103,
+                                    "Bar_width": 746
+                                },
+                                {
+                                    "Bar_left_x": 701,
+                                    "Bar_left_y": 103,
+                                    "Bar_width": 728
                                 }
                             ]
                         }
@@ -76,20 +81,20 @@
                     "index": 0,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660809615.0347693,
-                    "division": "6",
+                    "id": 1660811221.012215,
+                    "division": "5",
                     "dot": false,
-                    "x_corrd": 16,
+                    "x_corrd": 14,
                     "pitch": {
-                        "note": 1,
-                        "alter": -1
+                        "note": -7,
+                        "alter": 0
                     }
                 },
                 {
                     "index": 1,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660809621.2106974,
+                    "id": 1660811235.2871602,
                     "division": "6",
                     "dot": false,
                     "x_corrd": 6,
@@ -102,7 +107,7 @@
                     "index": 2,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660809628.249845,
+                    "id": 1660811238.4542825,
                     "division": "7",
                     "dot": true,
                     "x_corrd": 6,
@@ -115,22 +120,9 @@
                     "index": 3,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660809631.8455348,
+                    "id": 1660811240.8128347,
                     "division": "7",
-                    "dot": false,
-                    "x_corrd": 6,
-                    "pitch": {
-                        "note": -1,
-                        "alter": 0
-                    }
-                },
-                {
-                    "index": 4,
-                    "timesignate": "3/4",
-                    "keysignature": "1=G",
-                    "id": 1660809634.0331979,
-                    "division": "6",
-                    "dot": false,
+                    "dot": true,
                     "x_corrd": 6,
                     "pitch": {
                         "note": -7,
@@ -138,15 +130,28 @@
                     }
                 },
                 {
+                    "index": 4,
+                    "timesignate": "3/4",
+                    "keysignature": "1=G",
+                    "id": 1660811248.5529907,
+                    "division": "7",
+                    "dot": true,
+                    "x_corrd": 6,
+                    "pitch": {
+                        "note": -8,
+                        "alter": 0
+                    }
+                },
+                {
                     "index": 5,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660809637.0584447,
-                    "division": "7",
+                    "id": 1660811252.2929785,
+                    "division": "5",
                     "dot": false,
                     "x_corrd": 6,
                     "pitch": {
-                        "note": -1,
+                        "note": 0,
                         "alter": 0
                     }
                 },
@@ -154,10 +159,10 @@
                     "index": 6,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660809640.9285965,
+                    "id": 1660811256.8685706,
                     "division": "7",
-                    "dot": true,
-                    "x_corrd": 6,
+                    "dot": false,
+                    "x_corrd": 7,
                     "pitch": {
                         "note": -1,
                         "alter": 0
@@ -167,12 +172,12 @@
                     "index": 7,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660809643.236875,
-                    "division": "6",
+                    "id": 1660811260.2237852,
+                    "division": "7",
                     "dot": false,
-                    "x_corrd": 6,
+                    "x_corrd": 7,
                     "pitch": {
-                        "note": 14,
+                        "note": -1,
                         "alter": 0
                     }
                 },
@@ -180,12 +185,12 @@
                     "index": 8,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660809651.2595036,
+                    "id": 1660811269.1218374,
                     "division": "7",
                     "dot": true,
                     "x_corrd": 6,
                     "pitch": {
-                        "note": -1,
+                        "note": 6,
                         "alter": 0
                     }
                 },
@@ -193,12 +198,12 @@
                     "index": 9,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660809654.6255748,
+                    "id": 1660811273.3181906,
                     "division": "7",
                     "dot": true,
                     "x_corrd": 6,
                     "pitch": {
-                        "note": -1,
+                        "note": -8,
                         "alter": 0
                     }
                 },
@@ -206,10 +211,23 @@
                     "index": 10,
                     "timesignate": "3/4",
                     "keysignature": "1=G",
-                    "id": 1660809657.6142743,
+                    "id": 1660811276.8663754,
+                    "division": "5",
+                    "dot": false,
+                    "x_corrd": 6,
+                    "pitch": {
+                        "note": 0,
+                        "alter": 0
+                    }
+                },
+                {
+                    "index": 11,
+                    "timesignate": "3/4",
+                    "keysignature": "1=G",
+                    "id": 1660811283.1988122,
                     "division": "6",
                     "dot": false,
-                    "x_corrd": 5,
+                    "x_corrd": 6,
                     "pitch": {
                         "note": 0,
                         "alter": 1
